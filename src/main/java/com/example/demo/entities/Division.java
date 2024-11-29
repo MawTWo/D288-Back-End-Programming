@@ -3,6 +3,8 @@ package com.example.demo.entities;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
 import java.util.HashSet;
@@ -22,14 +24,16 @@ public class Division {
     @Column(name = "division")
     private String division_name;
 
+    @CreationTimestamp
     @Column(name = "create_date")
     private Date create_date;
 
+    @UpdateTimestamp
     @Column(name = "last_update")
     private Date last_update;
 
-    @ManyToOne
-    @JoinColumn(name = "country_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_id", nullable = false, insertable = false, updatable = false)
     private Country country;
 
     @Column(name = "country_id")
@@ -39,6 +43,7 @@ public class Division {
     private Set<Customer> customers = new HashSet<>();
 
     public void setCountry(Country country){
+        this.country = country;
         if (country != null) {
             this.country_id = country.getId();
         }

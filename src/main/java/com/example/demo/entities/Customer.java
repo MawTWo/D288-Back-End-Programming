@@ -44,6 +44,7 @@ public class Customer {
     @Column(name="last_update")
     private Date last_update;
 
+    @ManyToOne
     @JoinColumn(name="division_id")
     private Division division;
 
