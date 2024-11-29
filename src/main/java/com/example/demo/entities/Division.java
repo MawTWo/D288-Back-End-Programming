@@ -42,6 +42,9 @@ public class Division {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "division")
     private Set<Customer> customers = new HashSet<>();
 
+    public Division() {
+    }
+
     public void setCountry(Country country){
         this.country = country;
         if (country != null) {
@@ -51,4 +54,5 @@ public class Division {
             this.country_id = null;
         }
     }
+
 }
