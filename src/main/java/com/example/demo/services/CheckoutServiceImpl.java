@@ -34,12 +34,16 @@ public class CheckoutServiceImpl implements CheckoutService {
     @Transactional
     public PurchaseResponse placeOrder(Purchase purchase) {
         Cart cart = purchase.getCart();
-        cart.setStatus(ordered);
+        Set<CartItem> cartItems = purchase.getCartItems();
 
+        if (cartItems == null || cartItems.isEmpty()) {
+            return new PurchaseResponse("Cart Empty");
+        }
+
+        cart.setStatus(ordered);
         String orderTrackingNumber = UUID.randomUUID().toString();
         cart.setOrderTrackingNumber(orderTrackingNumber);
 
-        Set<CartItem> cartItems = purchase.getCartItems();
         cartItems.forEach(item -> {
             cart.add(item);
             item.setCart(cart);
@@ -50,6 +54,7 @@ public class CheckoutServiceImpl implements CheckoutService {
         });
 
         cartRepository.save(cart);
+
         return new PurchaseResponse(orderTrackingNumber);
     }
 
